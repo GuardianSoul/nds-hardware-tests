@@ -1,0 +1,17 @@
+# dstrip run 1 build 846f0e19bcdc
+code,icache,n1,n2,t1min,t1max,t2min,t2max
+arm_nop,off,128,512,1196,1196,4652,4652
+arm_nop,cold,128,512,408,408,1512,1512
+arm_nop,warm,128,512,83,83,294,294
+thumb_nop,off,128,512,611,611,2339,2339
+thumb_nop,cold,128,512,224,224,776,776
+thumb_nop,warm,128,512,83,83,275,275
+arm_branch,off,128,512,3500,3500,13868,13868
+arm_branch,cold,128,512,968,968,3752,3752
+arm_branch,warm,128,512,211,211,2280,2280
+thumb_branch,off,128,512,2339,2339,9251,9259
+thumb_branch,cold,128,512,600,600,2280,2280
+thumb_branch,warm,128,512,211,211,808,808
+thumb_branch3,off,128,512,2339,2339,9251,9259
+thumb_branch3,cold,128,512,768,768,2952,2952
+thumb_branch3,warm,128,512,211,211,1523,1523

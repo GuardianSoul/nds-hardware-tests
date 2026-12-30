@@ -71,6 +71,7 @@ A difference is not always a fault: addresses, dates and random cache replacemen
 | `sndcap`, `sndq`, `capsrc` | Sound mixer and capture |
 | `soundlabels` | Capture of a channel against capture of the mixer |
 | `dsunits` | Many small questions: divider, DMA start, capture, sprites, sound, interrupts |
+| `dstrip` | One run of 73 s: both CPUs in main RAM at once, DMAs at one VBlank, BOX_TEST and geometry commands to the cycle, depth down an edge, empty IPC FIFO, short sound loops, cache operations, VCOUNT match, uncached code, sleep. Both screens go dark for a moment near the end. Results in `/hwref/dstrip/` |
 
 Pictures (`.bin`, 98,304 bytes) are 256 x 192 pixels, 16 bits each, little endian: RGB555 and bit 15. Sound captures are
 signed 16-bit samples, little endian.

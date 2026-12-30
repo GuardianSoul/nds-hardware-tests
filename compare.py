@@ -4,7 +4,7 @@
     python3 compare.py HWREF_DIR [--ref results/ds] [--tol 5] [-v]
 
 HWREF_DIR is the /hwref/ folder a run left on the SD card. Every file that the
-reference has under the same name is compared:
+reference has under the same name is compared (dstrip's with dstrip's, the others with the folder of their own test):
   .csv  row by row; a number counts as different when it is more than --tol
         percent (and more than 1) away from the DS's, any other text when it isn't equal
   .bin  byte by byte (captures of pictures and sound)
@@ -30,6 +30,8 @@ def rows(path):
 
 
 def same(a, b, tol):
+    if a == b:                          # hex like 7e12345 would read as infinity
+        return True
     x, y = num(a), num(b)
     if x is None or y is None:
         return a == b
@@ -43,12 +45,16 @@ def main():
     ap.add_argument('--tol', type=float, default=5)
     ap.add_argument('-v', action='store_true', help='print every row that differs')
     a = ap.parse_args()
-    ref = {p.name: p for p in a.ref.rglob('*') if p.suffix in ('.csv', '.bin')}
+    ref = {}
+    for p in sorted(a.ref.rglob('*')):
+        if p.suffix in ('.csv', '.bin'):
+            ref.setdefault(p.name, []).append(p)
     seen = bad = 0
     for p in sorted(a.dir.rglob('*')):
-        r = ref.get(p.name)
-        if r is None:
+        if p.name not in ref:
             continue
+        home = 'dstrip' if (p.parent / 'trip_info.txt').exists() else p.parent.name
+        r = min(ref[p.name], key=lambda q: (q.parent.name != home, not p.name.startswith(q.parent.name)))
         seen += 1
         if p.suffix == '.bin':
             x, y = p.read_bytes(), r.read_bytes()

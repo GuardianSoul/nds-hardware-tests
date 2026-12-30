@@ -118,8 +118,10 @@ static void sounds(void)
 void part_a7(void)
 {
 	hw_csv_header("dsunits_a7.csv", "case,index,value\n");
+#ifndef DSTRIP                       // its ARM7 has no sound server (dstrip/arm7_ds.c switches the unit on)
 	soundInit();
 	soundPowerOn();
+#endif
 	for (u32 t0 = now32(); now32() - t0 < 33514 * 20;) {}
 	spi();
 	sounds();

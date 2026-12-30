@@ -1,0 +1,22 @@
+# dstrip run 1 build 846f0e19bcdc
+what,value
+arm9_ok,1
+arm7_ok,3
+awake1,33513819
+awake2,33513846
+awake3,33513820
+arm7_asleep,100
+arm7_after,29877309
+arm9_asleep,2120
+arm9_loops,44
+frames,0
+arm9_gap,115
+woken_by,0
+rtc_before,1446982
+rtc_after,1446994
+vcount_in,192
+vcount_out,193
+rcnt,33103
+rtc_status2,0
+pmic,255
+keycnt,49932

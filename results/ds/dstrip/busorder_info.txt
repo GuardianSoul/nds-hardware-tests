@@ -1,0 +1,5 @@
+busorder 1, run 1, build 846f0e19bcdc
+steps 44 of 44, ARM7 silent 0, late shots 0
+access at T+11..+11 (ARM9), +15..+15 (ARM7)
+first: ARM9 2636, ARM7 2640, mixed or odd 556
+786324711 cycles

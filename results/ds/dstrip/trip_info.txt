@@ -1,0 +1,12 @@
+part ipcsnd: 7227 ms
+part busorder: 23857 ms
+part gx: 10603 ms
+part zedge: 9863 ms
+part code: 582 ms
+part ime: 2878 ms
+part dsunits: 12097 ms
+part sleep: 5424 ms
+dstrip 1, run 1
+build 846f0e19bcdc
+in one go, 0 steps skipped
+parts left out: none

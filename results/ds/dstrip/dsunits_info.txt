@@ -1,0 +1,7 @@
+dsunits 1
+built Dec 30 2026 14:03:14
+part 8/12 ARM7: 852 ms
+part 9/12 cache ops: 2114 ms
+part 10/12 new 12-23: 8995 ms
+cases measured this launch 17, skipped 0; itcm_timeouts 0 gx_timeouts 0; 11964 ms
+times are system cycles (33.514 MHz) unless a column says NOPs (67 MHz)

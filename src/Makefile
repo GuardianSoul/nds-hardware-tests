@@ -123,10 +123,10 @@ a7mulmix_TITLE := hwref ARM7 mixed multiplies
 timerphase_TITLE := hwref ARM7 timer phase
 soundlabels_TITLE := hwref capture of a channel
 
-.PHONY: all $(STD) $(OWN)
+.PHONY: all $(STD) $(OWN) dstrip
 .SECONDARY:
-all: $(STD) $(OWN)
-$(STD) $(OWN): %: $(ROMS)/%.nds
+all: $(STD) $(OWN) dstrip
+$(STD) $(OWN) dstrip: %: $(ROMS)/%.nds
 
 $(OUT)/9/%.itcm.o: %.itcm.c
 	@mkdir -p $(@D)
@@ -178,5 +178,45 @@ $(STD:%=$(ROMS)/%.nds): $(ROMS)/%.nds: $(OUT)/%.elf
 $(OWN:%=$(ROMS)/%.nds): $(ROMS)/%.nds: $(OUT)/%.elf $(OUT)/%7.elf
 	@mkdir -p $(@D)
 	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/$*7.elf -b $(ICON) "$($*_TITLE);hardware reference;results in /hwref/" >/dev/null
+
+# dstrip: ipcsnd, busorder, 17 steps of dsunits and its own parts in one ROM, with one ARM7 program; results in /hwref/dstrip.
+# Each of the three is linked by itself first, with only its main visible. The id stands in every result file: change it with the source,
+# or a card with an older run on it says DONE at once.
+TRIP_ID := 846f0e19bcdc
+TRIP_DEFS := '-DHWREF_DIR="fat:/hwref/dstrip"' -DDSTRIP -DDSUNITS_NEW -DNO_A7LOAD '-DBUILD_ID="$(TRIP_ID)"'
+ipcsnd_TSRC := ipcsnd/main.c
+busorder_TSRC := busorder/main.c busorder/run.itcm.c
+dsunits_TSRC := $(patsubst %,dsunits/%.c,main bus disp gx snd latch objw a7 cmo new new2 swp gxbusy run.itcm cmo.itcm) common/gxplay.c
+define tripchain
+$(OUT)/trip/$(1).o: $$(patsubst %.c,$(OUT)/trip/$(1)/%.o,$$($(1)_TSRC))
+	$(DEVKITARM)/bin/arm-none-eabi-ld -r $$^ -o $$@.tmp
+	$(DEVKITARM)/bin/arm-none-eabi-objcopy --keep-global-symbol=hwref_main_$(1) $$@.tmp $$@
+$(OUT)/trip/$(1)/%.itcm.o: %.itcm.c
+	@mkdir -p $$(@D)
+	$(CC) $(CFLAGS) $(TRIP_DEFS) -marm -mlong-calls -MMD -c $$< -o $$@.tmp
+	$(DEVKITARM)/bin/arm-none-eabi-objcopy --prefix-alloc-sections=.itcm $$@.tmp $$@
+$(OUT)/trip/$(1)/%.o: %.c
+	@mkdir -p $$(@D)
+	$(CC) $(CFLAGS) $(TRIP_DEFS) -Dmain=hwref_main_$(1) -MMD -c $$< -o $$@
+endef
+$(foreach p,ipcsnd busorder dsunits,$(eval $(call tripchain,$(p))))
+$(OUT)/trip/own/%.itcm.o: %.itcm.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $(TRIP_DEFS) -marm -mlong-calls -MMD -c $< -o $@
+$(OUT)/trip/own/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $(TRIP_DEFS) -MMD -c $< -o $@
+$(OUT)/trip7/arm7_bo.o: CFLAGS7 += -marm
+$(OUT)/trip7/%.o: dstrip/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS7) -MMD -c $< -o $@
+$(OUT)/dstrip7.elf: $(patsubst %,$(OUT)/trip7/%.o,arm7 arm7_bo arm7_is arm7_ds)
+	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib $^ -lcalico_ds7 -o $@
+$(OUT)/dstrip.elf: $(patsubst %,$(OUT)/trip/own/dstrip/%.o,main gx zedge code ime sleep run.itcm) $(OUT)/trip/own/common/hwref.o $(OUT)/trip/own/common/gxplay.o \
+  $(patsubst %,$(OUT)/trip/%.o,ipcsnd busorder dsunits)
+	$(CC) $(LDFLAGS) $^ $(LIBS) -o $@
+$(ROMS)/dstrip.nds: $(OUT)/dstrip.elf $(OUT)/dstrip7.elf
+	@mkdir -p $(@D)
+	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/dstrip7.elf -b $(ICON) "hwref all in one trip;hardware reference;results in /hwref/dstrip/" >/dev/null
 
 -include $(shell find $(OUT) -name "*.d" 2>/dev/null)
