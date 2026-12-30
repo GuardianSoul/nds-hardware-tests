@@ -1,0 +1,5 @@
+rand3d 1
+built Oct 24 2026 20:13:04
+generator version 2
+scenes 4018 (limit 4096, budget 200 s), seconds 200, files 41, timeouts 0
+format: records 'R3DC' u32 scene u32 bytes, then 256x192 u16 RLE (tools/hwref/rand3d.py)

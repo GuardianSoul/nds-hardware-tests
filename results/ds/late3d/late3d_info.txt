@@ -1,0 +1,3 @@
+late3d 1
+built Oct 28 2026 15:06:37
+frame P clear blue 0x7C00 no polygons (2 frames), then frame B clear red 0x001F with n quads 128 px wide on the given side, colour i = RGB(31i/(n-1), 31, 0); f0/f1 = the first two frames B is shown, 3D only, 256x192 u16

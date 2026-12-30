@@ -1,0 +1,5 @@
+cacheorg 1
+built Oct 29 2026 12:18:05
+cp15 control 0005507d cache type 0f0d2112 tcm size 00140180
+dcache_config 00000042 icache_config 00000042 region1 0200002b
+buffer 02100000

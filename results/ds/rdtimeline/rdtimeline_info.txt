@@ -1,0 +1,2 @@
+rdtimeline 1
+3 new equal-pixel loads; no run24A repeat; raw RDLINES/DISP3DCNT per VCOUNT edge; timer F/1; IRQ masked only during trace; no SD writes inside trace

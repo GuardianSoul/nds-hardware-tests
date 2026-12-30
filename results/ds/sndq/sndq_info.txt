@@ -1,0 +1,3 @@
+sndq 3
+built Oct 25 2026 23:41:20
+capture timer 512; channel vol as calico 11-bit (127 div 0 = 2032); master volume 127; channels 0..3 not under test silent at the capture timer

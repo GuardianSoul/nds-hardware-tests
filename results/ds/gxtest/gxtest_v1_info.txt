@@ -1,0 +1,5 @@
+gxtest 1
+built Nov  7 2026 21:35:15
+clock: TM0+TM1 cascade, 33513982 Hz (1 tick = 1 system cycle = 2 ARM9 cycles)
+cases 40; FIFO entries per run <= 240; reps 3 (minimum D), iso reps 5
+complete: stopped after 40 of 40 cases; timeouts 0 resets 0 failed 0 dropped 0

@@ -1,0 +1,33 @@
+cap3d 3
+built Oct 24 2026 20:13:03
+format: 256x192 u16 LE, RGB555 + bit15; _3d = source A 3D only, _comp = BG0(3D)+BG1+backdrop
+scene,disp3dcnt,swap,bg1,gxstat_after
+gouraud,0000,0,0,06000002
+persp_00,0001,0,0,06000002
+persp_30,0001,0,0,06000002
+persp_60,0001,0,0,06000002
+persp_80,0001,0,0,06000002
+persp_80_wbuf,0001,2,0,06000002
+tex_seam,0001,0,0,06000002
+tex_formats,0009,0,0,06000002
+tex_blend,0009,0,0,06000002
+depth_z,0000,0,0,06000002
+depth_w,0000,2,0,06000002
+aa_opaque,0018,0,0,06000002
+aa_translucent,0018,0,0,06000002
+aa_over_2d,0018,0,1,06000002
+ui_text,0019,0,1,06000002
+fog,0288,0,0,06000002
+fog_alpha_only,02c8,0,1,06000002
+toon,0001,0,0,06000002
+highlight,0003,0,0,06000002
+edge_mark,0028,0,0,06000002
+edge_mark_aa,0038,0,0,06000002
+lighting,0000,0,0,06000002
+clip,0000,0,0,06000002
+shadow,0008,1,0,06000002
+shadow_cull6,0008,1,0,06000002
+shadow_cull7,0008,1,0,06000002
+alpha_test,000d,0,0,06000002
+trans_sort_y,0008,0,0,06000002
+trans_sort_manual,0008,1,0,06000002

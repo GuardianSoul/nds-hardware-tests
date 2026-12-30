@@ -1,0 +1,13 @@
+target,op,line,ticks_for_256
+vram_a_bg,ldrh,96,2068
+vram_a_bg,ldrh,200,2068
+vram_a_bg,ldrh_strh,96,3040
+vram_a_bg,ldrh_strh,200,2835
+palette,ldrh,96,2068
+palette,ldrh,200,2068
+palette,ldrh_strh,96,3034
+palette,ldrh_strh,200,2835
+oam,ldrh,96,2068
+oam,ldrh,200,2068
+oam,ldrh_strh,96,2860
+oam,ldrh_strh,200,2835

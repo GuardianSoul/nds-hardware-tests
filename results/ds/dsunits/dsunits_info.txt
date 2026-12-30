@@ -1,0 +1,14 @@
+dsunits 1
+built Dec 22 2026 03:38:48
+part 1/10 bus and math: 10603 ms
+part 2/10 capture: 3271 ms
+part 3/10 2D scenes: 56989 ms
+part 4/10 geometry: 23409 ms
+part 5/10 sound: 6152 ms
+part 6/10 2D latches: 13045 ms
+part 7/10 OBJ work: 5175 ms
+part 8/10 ARM7: 2349 ms
+part 9/10 quad strips: 352 ms
+part 10/10 open polygons: 3397 ms
+cases measured this launch 190, skipped 0; itcm_timeouts 0 gx_timeouts 0; 124756 ms
+times are system cycles (33.514 MHz) unless a column says NOPs (67 MHz)

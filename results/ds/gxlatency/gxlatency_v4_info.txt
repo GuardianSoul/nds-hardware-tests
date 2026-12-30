@@ -1,0 +1,7 @@
+resume skipped 0 started steps; enumerated 903; output_ok 1
+gxlatency 4; system-cycle clock 33513982 Hz
+shapes: 0 drawn, 1 rejected, 2 x-clipped
+packed: unitgx v3 DMA3 finish and subsequent GX idle, not run8 queued drain.
+matrix: all four modes; n=0 controls, queued drain excludes feeding; retain raw events.
+Compare D(1)-D(0) and the n>=4 slope for each prefix; retain raw events.
+timeouts 0 resets 0 failed 0 dropped 0

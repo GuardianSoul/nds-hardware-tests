@@ -1,0 +1,4 @@
+perftime 2; built Oct 31 2026 19:56:46
+Raw ARM7 system ticks, bounded polls include MMIO/timestamp overhead. No timing targets. No RF writes/TX/RX. AUX requires X; firmware and AUX issue RDSR only. Capture files are 1024 PCM16 samples/unit. Sound arg bit4 selects all16 ADPCM, including capture-clock voices at selected timer16/512; other cases retain silent PCM16 clock voices at128. Kind5: channel enable timestamps before/after, rep=channel, ticks=enable write/read bracket. Kind7: requested/readback sound control words. Kind6: capture arm before/after; kind4: capture polling elapsed. Timestamp reads alter start phase versus v1; compare only matched v2 protocol. See docs/hw-reference.md.
+Owned stress buffer 02032000 size 8192; temporary uncached MPU aperture, exact register state restored before FAT.
+ADPCM header predictor/index0; loopstart1+length127 words inside128-word buffer. If power was off, wait15ms before any voice starts, outside measurement.

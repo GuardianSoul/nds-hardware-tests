@@ -1,0 +1,28 @@
+test,case,trial,value,detail
+cascade,ldm,0,48,samples 2048
+cascade,rev,0,47,samples 2048
+mpu,info,0,02023640,vector ea7ffe00 handler 01fff7bc control 0005507d cperm 66600060
+mpu,ctrl,0,3,aborts 1 lr 02023654
+mpu,ctrl,1,3,aborts 1 lr 02023654
+mpu,ctrl,2,3,aborts 1 lr 02023654
+mpu,ctrl,3,3,aborts 1 lr 02023654
+mpu,ctrl,4,3,aborts 1 lr 02023654
+mpu,ctrl,5,3,aborts 1 lr 02023654
+mpu,ctrl,6,3,aborts 1 lr 02023654
+mpu,ctrl,7,3,aborts 1 lr 02023654
+mpu,perm_cold,0,7,aborts 1 lr 020236c4
+mpu,perm_cold,1,7,aborts 1 lr 020236c4
+mpu,perm_cold,2,7,aborts 1 lr 020236c4
+mpu,perm_cold,3,7,aborts 1 lr 020236c4
+mpu,perm_cold,4,7,aborts 1 lr 020236c4
+mpu,perm_cold,5,7,aborts 1 lr 020236c4
+mpu,perm_cold,6,7,aborts 1 lr 020236c4
+mpu,perm_cold,7,7,aborts 1 lr 020236c4
+mpu,perm_warm,0,2,aborts 1 lr 020236b0
+mpu,perm_warm,1,2,aborts 1 lr 020236b0
+mpu,perm_warm,2,2,aborts 1 lr 020236b0
+mpu,perm_warm,3,2,aborts 1 lr 020236b0
+mpu,perm_warm,4,2,aborts 1 lr 020236b0
+mpu,perm_warm,5,2,aborts 1 lr 020236b0
+mpu,perm_warm,6,2,aborts 1 lr 020236b0
+mpu,perm_warm,7,2,aborts 1 lr 020236b0

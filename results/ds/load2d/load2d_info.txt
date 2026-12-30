@@ -1,0 +1,2 @@
+load2d 1; built Oct 31 2026 19:38:11
+load 0 one BG; 1 four BG alpha; 2 four BG alpha + 128 semitransparent 64x64 OBJ. Engine B four BG or forced blank; engine A captured only. Stress is one 8192-word DMA main->main at VBlank then CPU VRAM reads while awaiting capture, NOT sustained DMA. Two captures per condition; 256x192 RGB555 u16. Elapsed capture polling is not internal rendering cost.

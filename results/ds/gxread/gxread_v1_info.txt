@@ -1,0 +1,10 @@
+gxread 1
+built Nov 14 2026 20:27:43
+clock: TM0 (+TM1 cascade for wraps), 33513982 Hz (1 tick = 1 system cycle = 2 ARM9 cycles)
+cases 100; reps 3 (read and reference runs); FIFO entries per run <= 240
+complete: stopped after 100 of 100 cases; timeouts 0 resets 0 failed 0 dropped 0
+gxread 1
+built Nov 21 2026 12:32:38
+clock: TM0 (+TM1 cascade for wraps), 33513982 Hz (1 tick = 1 system cycle = 2 ARM9 cycles)
+cases 100; reps 3 (read and reference runs); FIFO entries per run <= 240
+complete: stopped after 100 of 100 cases; timeouts 0 resets 0 failed 0 dropped 0

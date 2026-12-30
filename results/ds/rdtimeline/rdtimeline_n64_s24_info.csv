@@ -1,0 +1,2 @@
+n,width,polys,verts,swap_before,swap_after,swap_vcount,trace_start,samples,missed_edges,capture_done,gx_ok,timeouts
+64,24,64,256,34593327,35126621,192,35126742,790,0,1,1,0

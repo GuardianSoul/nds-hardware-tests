@@ -1,0 +1,3 @@
+vramcnt 1
+built Oct 25 2026 19:57:01
+ARM9 STRB VRAMCNT_A, n NOPs, LDR/STR VRAM, from ITCM, IRQs locked; cycles = 2 x TM0 ticks incl. the two timer reads; baseline STRB writes the unchanged value

@@ -1,0 +1,3 @@
+arm7time 1
+built Oct 25 2026 23:09:39
+ARM7 kernels: 64 ops per iteration, 4 and 16 iterations, best of 5, IRQs off, ARM7 TM0+TM1 (ARM7 cycles); arg 0/1 for VRAM C = VCOUNT 192 / 96; contention: ARM9 2048 line fills per rep (ARM9 cycles per fill x100) and ARM7 5000 x 64 loads of one main-RAM word (ARM7 ticks)

@@ -1,0 +1,3 @@
+capsrc odd 1
+built Nov  1 2026 04:07:56
+64segments:48 signed-odd PCM16 source/volume/divider/pan cases;16 paired8/16 source captures. No odd rounding law assumed.

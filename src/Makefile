@@ -1,0 +1,134 @@
+# Nintendo DS hardware tests. Needs devkitARM with libnds 2 (calico) and libfat.
+#   make -C src            -> roms/<program>.nds, every program
+#   make -C src cputime    -> one program
+DEVKITPRO ?= /opt/devkitpro
+DEVKITARM ?= $(DEVKITPRO)/devkitARM
+CALICO := $(DEVKITPRO)/calico
+LIBNDS := $(DEVKITPRO)/libnds
+CC := $(DEVKITARM)/bin/arm-none-eabi-gcc
+NDSTOOL ?= $(DEVKITPRO)/tools/bin/ndstool
+OUT ?= ../build
+ROMS ?= ../roms
+ARCH := -march=armv5te -mtune=arm946e-s
+CFLAGS := -O2 -Wall -Wno-missing-braces $(ARCH) -mthumb -D__NDS__ -DARM9 -I$(CALICO)/include -I$(LIBNDS)/include -ffunction-sections -fdata-sections
+CFLAGS7 := -O2 -Wall -mcpu=arm7tdmi -mthumb -D__NDS__ -DARM7 -I$(CALICO)/include -ffunction-sections -fdata-sections
+LDFLAGS := -specs=$(CALICO)/share/ds9.specs $(ARCH) -L$(CALICO)/lib -L$(LIBNDS)/lib
+LIBS := -lfat -lnds9 -lcalico_ds9 -lm
+ICON := $(CALICO)/share/nds-icon.bmp
+
+# programs with the stock ARM7 side, and programs with an ARM7 side of their own
+STD := gxtime gxlatency gxtest gxread rdtimeline scaledoff cap3d rules3d memtime sndcap rand3d gxcount dmacpu cputime lat2d load3d load2d vramcnt sndq late3d tmcnt wbuf cacheorg openq dmaslip busload stress3d gxwords hdirty capsrc
+OWN := arm7time perftime dsunits wramarb
+
+gxtime_SRC := gxtime/main.c gxtime/run.itcm.c
+gxtime_TITLE := hwref GX timing
+gxlatency_SRC := gxlatency/main.c gxlatency/read.itcm.c gxtime/run.itcm.c
+gxlatency_TITLE := hwref new GX timing
+gxtest_SRC := gxtest/main.c gxtime/run.itcm.c
+gxtest_TITLE := hwref GX test costs
+gxread_SRC := gxread/main.c gxread/read.itcm.c gxread/gxwait.itcm.c
+gxread_TITLE := hwref GX result reads
+rdtimeline_SRC := rdtimeline/main.c common/gxplay.c
+rdtimeline_TITLE := hwref render progress
+scaledoff_SRC := scaledoff/main.c
+scaledoff_TITLE := hwref scaled offsets
+cap3d_SRC := cap3d/main.c
+cap3d_TITLE := hwref 3D capture
+rules3d_SRC := rules3d/main.c
+rules3d_TITLE := hwref 3D rules
+memtime_SRC := $(wildcard memtime/*.c)
+memtime_TITLE := hwref memory timing
+sndcap_SRC := $(wildcard sndcap/*.c)
+sndcap_TITLE := hwref sound capture
+rand3d_SRC := rand3d/main.c rand3d/gen.c common/gxplay.c
+rand3d_TITLE := hwref random 3D scenes
+gxcount_SRC := gxcount/main.c common/gxplay.c
+gxcount_TITLE := hwref polygon/vertex counts
+dmacpu_SRC := dmacpu/main.c dmacpu/run.itcm.c
+dmacpu_TITLE := hwref CPU during DMA
+cputime_SRC := cputime/main.c
+cputime_TITLE := hwref ARM9 cycles per op
+lat2d_SRC := lat2d/main.c common/gxplay.c
+lat2d_TITLE := hwref 2D latch timing
+load3d_SRC := load3d/main.c common/gxplay.c
+load3d_TITLE := hwref 3D render load
+load2d_SRC := load2d/main.c
+load2d_TITLE := hwref 2D load
+vramcnt_SRC := vramcnt/main.c vramcnt/run.itcm.c
+vramcnt_TITLE := hwref VRAMCNT remap timing
+sndq_SRC := sndq/main.c
+sndq_TITLE := hwref sound questions
+late3d_SRC := late3d/main.c common/gxplay.c
+late3d_TITLE := hwref late 3D lines
+tmcnt_SRC := tmcnt/main.c
+tmcnt_TITLE := hwref TMCNT_H read-back
+wbuf_SRC := wbuf/main.c
+wbuf_TITLE := hwref ARM9 write buffer
+cacheorg_SRC := cacheorg/main.c cacheorg/run.itcm.c
+cacheorg_TITLE := hwref ARM9 cache organisation
+openq_SRC := openq/main.c openq/run.itcm.c
+openq_TITLE := hwref open questions
+dmaslip_SRC := dmaslip/main.c dmaslip/run.itcm.c
+dmaslip_TITLE := hwref ARM9 access during DMA
+busload_SRC := busload/main.c common/gxplay.c
+busload_TITLE := hwref bus contention
+stress3d_SRC := stress3d/main.c common/gxplay.c
+stress3d_TITLE := hwref 3D worst cases
+gxwords_SRC := gxwords/main.c gxwords/run.itcm.c
+gxwords_TITLE := hwref GX words
+hdirty_SRC := hdirty/main.c
+hdirty_TITLE := hwref dcache
+capsrc_SRC := capsrc/main.c
+capsrc_TITLE := hwref capture source
+cap3d_EXTRA := $(OUT)/font.o
+rules3d_EXTRA := $(OUT)/font.o
+arm7time_SRC := arm7time/main.c
+perftime_SRC := perftime/main.c
+wramarb_SRC := wramarb/main.c
+dsunits_SRC := $(patsubst %,dsunits/%.c,main bus disp gx snd latch objw a7 cmo new new2 a7load swp gxbusy run.itcm cmo.itcm a7load.itcm) common/gxplay.c
+arm7time_TITLE := hwref ARM7 timing
+perftime_TITLE := hwref peripheral timing
+dsunits_TITLE := hwref unit questions
+wramarb_TITLE := hwref WRAM arbitration
+
+.PHONY: all $(STD) $(OWN)
+.SECONDARY:
+all: $(STD) $(OWN)
+$(STD) $(OWN): %: $(ROMS)/%.nds
+
+$(OUT)/9/%.itcm.o: %.itcm.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -marm -mlong-calls -MMD -c $< -o $@
+$(OUT)/9/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -MMD -c $< -o $@
+$(OUT)/7/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS7) -MMD -c $< -o $@
+$(OUT)/font.c: font/mkfont.py
+	@mkdir -p $(@D)
+	python3 $< $@
+$(OUT)/font.o: $(OUT)/font.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+define elf9
+$(OUT)/$(1).elf: $$(patsubst %.c,$(OUT)/9/%.o,$$($(1)_SRC) common/hwref.c) $$($(1)_EXTRA)
+	$(CC) $(LDFLAGS) $$^ $(LIBS) -o $$@
+endef
+$(foreach p,$(STD) $(OWN),$(eval $(call elf9,$(p))))
+
+$(OUT)/wramarb-ds7.ld: $(CALICO)/lib/ds7.ld wramarb/linker.py
+	python3 wramarb/linker.py $< $@
+$(OUT)/wramarb7.elf: $(OUT)/7/wramarb/arm7.o $(OUT)/wramarb-ds7.ld
+	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib -Wl,-T,$(OUT)/wramarb-ds7.ld $< -lcalico_ds7 -o $@
+$(OUT)/%7.elf: $(OUT)/7/%/arm7.o
+	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib $< -lcalico_ds7 -o $@
+
+$(STD:%=$(ROMS)/%.nds): $(ROMS)/%.nds: $(OUT)/%.elf
+	@mkdir -p $(@D)
+	$(NDSTOOL) -c $@ -9 $< -7 $(CALICO)/bin/ds7_maine.elf -b $(ICON) "$($*_TITLE);hardware reference;results in /hwref/" >/dev/null
+$(OWN:%=$(ROMS)/%.nds): $(ROMS)/%.nds: $(OUT)/%.elf $(OUT)/%7.elf
+	@mkdir -p $(@D)
+	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/$*7.elf -b $(ICON) "$($*_TITLE);hardware reference;results in /hwref/" >/dev/null
+
+-include $(shell find $(OUT) -name "*.d" 2>/dev/null)

@@ -1,0 +1,6 @@
+rules3d 18
+built Oct 25 2026 23:33:50
+format: 256x192 u16 LE, RGB555 + bit15; _3d = 3D only, _comp = 3D over the black backdrop
+toon table: entry i = RGB(i, 31-i, (i*7)&31); texture: 32x32, texel (s,t) = RGB(s, t, 16)
+panel,disp3dcnt,swap,clear_alpha0,gxstat
+fog_sweep_d2,0088,0,0,06000000

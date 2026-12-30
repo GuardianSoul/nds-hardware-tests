@@ -1,0 +1,4 @@
+dmaslip 1
+built Oct 30 2026 12:02:32
+delay loop: 20000 loops 40016 system cycles (2.00 each); work loops 15000
+buffers src 020fd680 dst 020ff6a0 dbuf 021016c0 ubuf 02103000 code 02104020; gx timeouts 0

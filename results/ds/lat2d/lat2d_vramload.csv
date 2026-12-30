@@ -1,0 +1,11 @@
+kernel,line,ops_per_iter,min_cycles_per_op_x100,mean_cycles_per_op_x100
+ldr_bg_a,96,16,1142,1147
+ldr_bg_a,192,16,1025,1025
+ldrh_bg_a,96,16,876,876
+ldrh_bg_a,192,16,820,824
+ldm4_bg_a,96,64,712,712
+ldm4_bg_a,192,64,556,556
+ldm8_bg_a,96,128,680,680
+ldm8_bg_a,192,128,477,477
+ldr_lcdc_b,96,16,1025,1025
+ldr_lcdc_b,192,16,1020,1024

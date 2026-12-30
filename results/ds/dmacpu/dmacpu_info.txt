@@ -1,0 +1,4 @@
+dmacpu 2
+built Oct 25 2026 00:40:52
+DMA3 32-bit immediate, 32768 words; cycles at 33.513982 MHz; min of 3 after a warm-up
+running alongside: dma_plus_loop ~ max(dma_alone, loop_alone); halted: ~ dma_alone + loop_alone

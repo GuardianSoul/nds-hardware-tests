@@ -1,0 +1,12 @@
+wbuf 3
+built Oct 29 2026 12:18:05
+region 3 before 00000000; dcache 00000042 wrbuf 00000002 dperm 06330033 cperm 66600060
+region 0 04000033
+region 1 0200002b
+region 2 00000000
+region 3 00000000
+region 4 02ff001f
+region 5 01ff801d
+region 6 ffff001d
+region 7 00000017
+buffer 020fd000; code 01fff460 (ITCM); 6 patterns x 7 cases, 256 repeats

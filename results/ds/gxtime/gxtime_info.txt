@@ -1,0 +1,8 @@
+gxtime 8
+built Oct 24 2026 20:13:03
+clock: TM0+TM1 cascade, 33513982 Hz (1 tick = 1 system cycle = 2 ARM9 cycles)
+timing_tests_cycles 671514991
+last_run_iters 25408
+loop_calib cycles 375238 iters 25012
+loop_calib_ext cycles 375233 iters 15007
+timeouts 0 last_gxstat 00000000

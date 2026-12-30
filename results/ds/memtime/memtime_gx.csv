@@ -1,0 +1,5 @@
+test,region,width,op,n1,n2,t1,t2,cyc_per_access_x100
+dma,main_to_gxport,32,dma3_imm,32,128,98,298,208
+dma,main_to_gxfifo,32,dma3_imm,8,40,71,231,500
+info,gx_timeouts,0,none,0,0,0,0,0
+info,dma_timeouts,0,none,0,0,0,0,0

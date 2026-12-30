@@ -1,0 +1,1 @@
+late3d 2; new-only restart_n192; no v1 captures or CSV written; built Oct 31 2026 19:38:10

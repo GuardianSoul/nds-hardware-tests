@@ -1,0 +1,243 @@
+case,index,value
+mid_hofs_0_64,ok,1
+mid_hofs_0_64,still_dots_that_differ,1536
+mid_hofs_0_64_tick,t50,62
+mid_hofs_0_64,t50_l95,o256
+mid_hofs_0_64,t50_l96,o8 n248
+mid_hofs_0_64,t50_l97,n256
+mid_hofs_0_64,t50_l98,n256
+mid_hofs_0_64,t50_l99,n256
+mid_hofs_0_64,t50_l100,n256
+mid_hofs_0_64_tick,t400,414
+mid_hofs_0_64,t400_l95,o256
+mid_hofs_0_64,t400_l96,o64 n192
+mid_hofs_0_64,t400_l97,n256
+mid_hofs_0_64,t400_l98,n256
+mid_hofs_0_64,t400_l99,n256
+mid_hofs_0_64,t400_l100,n256
+mid_hofs_0_64_tick,t800,810
+mid_hofs_0_64,t800_l95,o256
+mid_hofs_0_64,t800_l96,o136 n120
+mid_hofs_0_64,t800_l97,n256
+mid_hofs_0_64,t800_l98,n256
+mid_hofs_0_64,t800_l99,n256
+mid_hofs_0_64,t800_l100,n256
+mid_hofs_0_64_tick,t1200,1210
+mid_hofs_0_64,t1200_l95,o256
+mid_hofs_0_64,t1200_l96,o200 n56
+mid_hofs_0_64,t1200_l97,n256
+mid_hofs_0_64,t1200_l98,n256
+mid_hofs_0_64,t1200_l99,n256
+mid_hofs_0_64,t1200_l100,n256
+mid_hofs_3_67,ok,1
+mid_hofs_3_67,still_dots_that_differ,1536
+mid_hofs_3_67_tick,t50,64
+mid_hofs_3_67,t50_l95,o256
+mid_hofs_3_67,t50_l96,o13 n243
+mid_hofs_3_67,t50_l97,n256
+mid_hofs_3_67,t50_l98,n256
+mid_hofs_3_67,t50_l99,n256
+mid_hofs_3_67,t50_l100,n256
+mid_hofs_3_67_tick,t400,410
+mid_hofs_3_67,t400_l95,o256
+mid_hofs_3_67,t400_l96,o69 n187
+mid_hofs_3_67,t400_l97,n256
+mid_hofs_3_67,t400_l98,n256
+mid_hofs_3_67,t400_l99,n256
+mid_hofs_3_67,t400_l100,n256
+mid_hofs_3_67_tick,t800,814
+mid_hofs_3_67,t800_l95,o256
+mid_hofs_3_67,t800_l96,o133 n123
+mid_hofs_3_67,t800_l97,n256
+mid_hofs_3_67,t800_l98,n256
+mid_hofs_3_67,t800_l99,n256
+mid_hofs_3_67,t800_l100,n256
+mid_hofs_3_67_tick,t1200,1208
+mid_hofs_3_67,t1200_l95,o256
+mid_hofs_3_67,t1200_l96,o197 n59
+mid_hofs_3_67,t1200_l97,n256
+mid_hofs_3_67,t1200_l98,n256
+mid_hofs_3_67,t1200_l99,n256
+mid_hofs_3_67,t1200_l100,n256
+mid_hofs_0_5,ok,1
+mid_hofs_0_5,still_dots_that_differ,1536
+mid_hofs_0_5_tick,t50,64
+mid_hofs_0_5,t50_l95,o256
+mid_hofs_0_5,t50_l96,o8 x3:2007:2006:2007 n245
+mid_hofs_0_5,t50_l97,n256
+mid_hofs_0_5,t50_l98,n256
+mid_hofs_0_5,t50_l99,n256
+mid_hofs_0_5,t50_l100,n256
+mid_hofs_0_5_tick,t400,408
+mid_hofs_0_5,t400_l95,o256
+mid_hofs_0_5,t400_l96,o64 x3:203f:203e:203f n189
+mid_hofs_0_5,t400_l97,n256
+mid_hofs_0_5,t400_l98,n256
+mid_hofs_0_5,t400_l99,n256
+mid_hofs_0_5,t400_l100,n256
+mid_hofs_0_5_tick,t800,812
+mid_hofs_0_5,t800_l95,o256
+mid_hofs_0_5,t800_l96,o130 x6:2011:208d:208e:2089:208a:208d n120
+mid_hofs_0_5,t800_l97,n256
+mid_hofs_0_5,t800_l98,n256
+mid_hofs_0_5,t800_l99,n256
+mid_hofs_0_5,t800_l100,n256
+mid_hofs_0_5_tick,t1200,1212
+mid_hofs_0_5,t1200_l95,o256
+mid_hofs_0_5,t1200_l96,o200 x3:20c7:20c6:20c7 n53
+mid_hofs_0_5,t1200_l97,n256
+mid_hofs_0_5,t1200_l98,n256
+mid_hofs_0_5,t1200_l99,n256
+mid_hofs_0_5,t1200_l100,n256
+mid_vofs_0_3,ok,1
+mid_vofs_0_3,still_dots_that_differ,1536
+mid_vofs_0_3_tick,t50,62
+mid_vofs_0_3,t50_l95,o256
+mid_vofs_0_3,t50_l96,o8 n248
+mid_vofs_0_3,t50_l97,n256
+mid_vofs_0_3,t50_l98,n256
+mid_vofs_0_3,t50_l99,n256
+mid_vofs_0_3,t50_l100,n256
+mid_vofs_0_3_tick,t400,412
+mid_vofs_0_3,t400_l95,o256
+mid_vofs_0_3,t400_l96,o64 n192
+mid_vofs_0_3,t400_l97,n256
+mid_vofs_0_3,t400_l98,n256
+mid_vofs_0_3,t400_l99,n256
+mid_vofs_0_3,t400_l100,n256
+mid_vofs_0_3_tick,t800,810
+mid_vofs_0_3,t800_l95,o256
+mid_vofs_0_3,t800_l96,o136 n120
+mid_vofs_0_3,t800_l97,n256
+mid_vofs_0_3,t800_l98,n256
+mid_vofs_0_3,t800_l99,n256
+mid_vofs_0_3,t800_l100,n256
+mid_vofs_0_3_tick,t1200,1210
+mid_vofs_0_3,t1200_l95,o256
+mid_vofs_0_3,t1200_l96,o200 n56
+mid_vofs_0_3,t1200_l97,n256
+mid_vofs_0_3,t1200_l98,n256
+mid_vofs_0_3,t1200_l99,n256
+mid_vofs_0_3,t1200_l100,n256
+mid_vofs_0_8,ok,1
+mid_vofs_0_8,still_dots_that_differ,1536
+mid_vofs_0_8_tick,t50,62
+mid_vofs_0_8,t50_l95,o256
+mid_vofs_0_8,t50_l96,o8 n248
+mid_vofs_0_8,t50_l97,n256
+mid_vofs_0_8,t50_l98,n256
+mid_vofs_0_8,t50_l99,n256
+mid_vofs_0_8,t50_l100,n256
+mid_vofs_0_8_tick,t400,410
+mid_vofs_0_8,t400_l95,o256
+mid_vofs_0_8,t400_l96,o64 n192
+mid_vofs_0_8,t400_l97,n256
+mid_vofs_0_8,t400_l98,n256
+mid_vofs_0_8,t400_l99,n256
+mid_vofs_0_8,t400_l100,n256
+mid_vofs_0_8_tick,t800,808
+mid_vofs_0_8,t800_l95,o256
+mid_vofs_0_8,t800_l96,o136 n120
+mid_vofs_0_8,t800_l97,n256
+mid_vofs_0_8,t800_l98,n256
+mid_vofs_0_8,t800_l99,n256
+mid_vofs_0_8,t800_l100,n256
+mid_vofs_0_8_tick,t1200,1210
+mid_vofs_0_8,t1200_l95,o256
+mid_vofs_0_8,t1200_l96,o200 n56
+mid_vofs_0_8,t1200_l97,n256
+mid_vofs_0_8,t1200_l98,n256
+mid_vofs_0_8,t1200_l99,n256
+mid_vofs_0_8,t1200_l100,n256
+mid_charbase,ok,1
+mid_charbase,still_dots_that_differ,1536
+mid_charbase_tick,t50,64
+mid_charbase,t50_l95,o256
+mid_charbase,t50_l96,o6 n250
+mid_charbase,t50_l97,n256
+mid_charbase,t50_l98,n256
+mid_charbase,t50_l99,n256
+mid_charbase,t50_l100,n256
+mid_charbase_tick,t400,414
+mid_charbase,t400_l95,o256
+mid_charbase,t400_l96,o64 n192
+mid_charbase,t400_l97,n256
+mid_charbase,t400_l98,n256
+mid_charbase,t400_l99,n256
+mid_charbase,t400_l100,n256
+mid_charbase_tick,t800,814
+mid_charbase,t800_l95,o256
+mid_charbase,t800_l96,o130 n126
+mid_charbase,t800_l97,n256
+mid_charbase,t800_l98,n256
+mid_charbase,t800_l99,n256
+mid_charbase,t800_l100,n256
+mid_charbase_tick,t1200,1214
+mid_charbase,t1200_l95,o256
+mid_charbase,t1200_l96,o198 n58
+mid_charbase,t1200_l97,n256
+mid_charbase,t1200_l98,n256
+mid_charbase,t1200_l99,n256
+mid_charbase,t1200_l100,n256
+mid_bgmode,ok,1
+mid_bgmode,still_dots_that_differ,1527
+mid_bgmode_tick,t50,62
+mid_bgmode,t50_l95,o256
+mid_bgmode,t50_l96,o3 x130:2000:2000:2000:20fe:20fd:20fc:20fb:20fa n123
+mid_bgmode,t50_l97,n256
+mid_bgmode,t50_l98,n256
+mid_bgmode,t50_l99,n256
+mid_bgmode,t50_l100,n256
+mid_bgmode_tick,t400,408
+mid_bgmode,t400_l95,o256
+mid_bgmode,t400_l96,o61 x73:203c:2038:2001:2002:2003:2004:2005:2006 n122
+mid_bgmode,t400_l97,n256
+mid_bgmode,t400_l98,n256
+mid_bgmode,t400_l99,n256
+mid_bgmode,t400_l100,n256
+mid_bgmode_tick,t800,810
+mid_bgmode,t800_l95,o256
+mid_bgmode,t800_l96,o127 x1:207e o1 n127
+mid_bgmode,t800_l97,n256
+mid_bgmode,t800_l98,n256
+mid_bgmode,t800_l99,n256
+mid_bgmode,t800_l100,n256
+mid_bgmode_tick,t1200,1214
+mid_bgmode,t1200_l95,o256
+mid_bgmode,t1200_l96,o195 n61
+mid_bgmode,t1200_l97,n256
+mid_bgmode,t1200_l98,n256
+mid_bgmode,t1200_l99,n256
+mid_bgmode,t1200_l100,n256
+mid_mbright,ok,1
+mid_mbright,still_dots_that_differ,0
+mid_objpal,ok,1
+mid_objpal,still_dots_that_differ,1536
+mid_objpal_tick,t50,64
+mid_objpal,t50_l95,o256
+mid_objpal,t50_l96,o2 n254
+mid_objpal,t50_l97,n256
+mid_objpal,t50_l98,n256
+mid_objpal,t50_l99,n256
+mid_objpal,t50_l100,n256
+mid_objpal_tick,t400,408
+mid_objpal,t400_l95,o256
+mid_objpal,t400_l96,o59 n197
+mid_objpal,t400_l97,n256
+mid_objpal,t400_l98,n256
+mid_objpal,t400_l99,n256
+mid_objpal,t400_l100,n256
+mid_objpal_tick,t800,814
+mid_objpal,t800_l95,o256
+mid_objpal,t800_l96,o127 n129
+mid_objpal,t800_l97,n256
+mid_objpal,t800_l98,n256
+mid_objpal,t800_l99,n256
+mid_objpal,t800_l100,n256
+mid_objpal_tick,t1200,1210
+mid_objpal,t1200_l95,o256
+mid_objpal,t1200_l96,o193 n63
+mid_objpal,t1200_l97,n256
+mid_objpal,t1200_l98,n256
+mid_objpal,t1200_l99,n256
+mid_objpal,t1200_l100,n256

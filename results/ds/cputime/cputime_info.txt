@@ -1,0 +1,3 @@
+cputime 3
+built Oct 25 2026 23:14:05
+cycles are ARM9 cycles (67 MHz); 64 ops per iteration, differential n1/n2, best of 5; kernels in main RAM, I-cache warm; line_* load one word per fresh 32-byte line after 8 KiB of clean or dirty lines (D-cache flushed first)

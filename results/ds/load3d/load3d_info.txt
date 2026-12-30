@@ -1,0 +1,3 @@
+load3d 3
+built Oct 25 2026 11:26:39
+N overlapping quads covering lines 0-191, S px wide, centred, each nearer; rdlines_min = RDLINES_COUNT & 63 (min buffered lines - 2, previous frame), underflow = DISP3DCNT bit 12 over one full frame; 6 captures (load3d_n<N>_s<S>_3d.bin, 3D only)

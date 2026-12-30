@@ -1,0 +1,3 @@
+gxcount 3
+built Oct 25 2026 00:40:52
+identity matrices (w = 1); counts read before each SWAP; overflow = DISP3DCNT bit 13
