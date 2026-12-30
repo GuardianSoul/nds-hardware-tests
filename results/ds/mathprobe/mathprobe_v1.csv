@@ -1,0 +1,14 @@
+case,name,mode,param_hi,param_lo,result,ready,floor
+0,ZERO64,1,00000000,00000000,00000000,1,00000000
+1,NINE64,1,00000000,00000051,00000009,1,00000009
+2,BELOW62,1,3fffffff,ffffffff,7fffffff,1,7fffffff
+3,AT62,1,40000000,00000000,80000000,1,80000000
+4,BUG62P1,1,40000000,00000001,80000000,1,80000000
+5,TOPSQM1,1,fffffffe,00000000,fffffffe,1,fffffffe
+6,TOPSQ,1,fffffffe,00000001,ffffffff,1,ffffffff
+7,MAX64,1,ffffffff,ffffffff,ffffffff,1,ffffffff
+8,HIIGN32,0,a5a5a5a5,ffffffff,0000ffff,1,0000ffff
+
+case,name,ready,quot_hi,quot_lo,rem_hi,rem_lo,divcnt
+9,DIV_SEED,1,00000000,2aaaaaaa,ffffffff,fffffffe,0000
+10,DIV_OVER,1,00000000,80000000,00000000,00000000,0000

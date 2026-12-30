@@ -11,7 +11,9 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | --- | --- | --- | --- |
 | R82 | D-cache hit load 0.54 system cycles (LDR/H/B); LDM8/STM8 hit 4.16/4.19; write-back store hit 1.03 | run 4 (memtime) | 1.53; 5.13; 1.53 |
 | R83 | ARM9 C0B0 sequential LDM8:23.13 system cycles per LDM; raw5949/23709ticks for256/1024, ITCM post-index r2–r9 body | run35 | — |
+| R309 | ARM9 LDM from uncached main RAM, in system cycles by the start in a 16-byte block (0 / 4 / 8 / 12): 1 register 9.19 at each; 2 registers 11.1 / 12.9 / 11.1 / 12.9; 4 registers 15.1 / 15.1 / 15.1 / 18.6; 8 registers 23.1 at each (R83 again). The same eight words as two LDM4 30.1 (37.1 at 12), as four LDM2 44.1 / 51.1, as eight LDR 72.1. Four NOPs or four dependent ADDs after an LDM8 add 2 | run 40 (arm9ldm): 53 cases | — |
 | R84 | ARM9 ordinary I/O reads and io_bg0ofs stores:4.03SYS; run35 store8/16/32 all1061/4157ticks at256/1024 | DSrun35; STR to BG0HOFS again 4.00, dsunits, 2026-12-22 | not the timing target |
+| R357 | Two ARM9 reads of a running timer (F/1), one after the other in ITCM, are 4 cycles apart; from a read to the write that stops the timer 5. An instruction between or before changes nothing | run 41 (iophase): 64 of 64 | — |
 | R86 | Line fill on a load miss 23 system cycles (46 ARM9), whichever word missed (0, 3, 4, 7 alike); the line's other word then +2 ARM9 cycles: no critical-word gain | run 4 (memtime), run 22 | 1.52 (no miss cost) |
 | R87 | Write-through or missing stores go to the bus: 9.0 (8.0 for 16/8-bit) system cycles; no write-allocate; STR to the C=1 B=1 main RAM region 18 ARM9 cycles | run 4 (memtime), run 22 | 1.52–3.07 |
 | R88 | Store then load, same word: 33 system cycles | run 4 (memtime) | 3.03 |
@@ -31,6 +33,8 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | R397 | A read of a geometry result register (CLIPMTX_RESULT, VECMTX_RESULT, POS_RESULT, VEC_RESULT, GXSTAT's BOX_TEST bit) never waits for the engine: it costs what it costs on an idle engine and returns the register's value of that moment (the old result while the command that changes it is still queued; the new one once that command is done, whatever is queued after it) | DS 2026-11-14 (gxread v1): 100/100 cases, stall 0 everywhere (backlogs of 0–200 entries, up to 3,787 cycles ahead, a SWAP-held engine), old value behind every backlog, new once the matrix command is done with vertices still queued; BOX_TEST's GXSTAT bit 1 is old while bit 0 is set; repeat 2026-11-21 (identical in all 100 cases) | melonDS: the same (no wait, the value of the moment; one command from idle differs by its batched GX) |
 | R402 | ARM9 uncached (C0B0 / C0B1) single main-RAM loads and stores: 9.03 / 9.00 system cycles (8.0x for halfwords and bytes) | run 4 (memtime), run 35 | — |
 | R108 | After a CP15 write that removes the running code's execute permission, the instructions already fetched still run: MCR c1 turning the protection unit on (caches off) 3, MCR c5 with the code line in the I-cache 2, with the line being filled (cold) the rest of the 32-byte line (7); the next fetch aborts | run 36 | aborts only at the next branch |
+| R398 | ARM9 address operands written by the instruction right before cost nothing: a load / store with a scaled (LSL #2, LSR #1) or unscaled register offset, or a base, written by the previous ALU instruction (or one before it) runs at the independent form's rate (2.06 cycles a 2-instruction body, 3.06 for 3); only an offset loaded by the previous LDR adds the load-use cycle (R92) | scaledoff v1 | 2.60 flat (no interlock either) |
+| R393 | Square root (SQRTCNT): the exact root, rounded down, of the 32- or 64-bit value: 0x4000000000000001 gives 0x80000000, 0xFFFFFFFE00000000 gives 0xFFFFFFFE. The 32-bit mode ignores the high word. Division of INT_MIN by -1 gives 0x80000000 and remainder 0 | mathprobe, 2026-11-12: 9 of 9 | 0x80000001 and 0xFFFFFFFF; the old remainder stays |
 
 ## DMA and memory
 
@@ -57,6 +61,9 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | R144 | An overloaded frame (underflow) shows exact lines down to where the renderer falls behind, then each line has only the polygons drawn so far, in list order; not the clear colour | run 24 | every line complete |
 | R147 | GX drain time doesn't depend on the DMA's source (main RAM or VRAM) or packing (4 or 1 command per word) while the FIFO stays fed: the extra 8–36 % over melonDS is the commands' own cost on real mixes | run 29 | – |
 | R150 | The renderer starts every frame on time, whether or not the last one finished: an overloaded frame doesn't delay the next one (each frame's top lines are exact and the partial lines below repeat frame after frame) | run 24: a static overloaded list rendered for 3 frames before the capture still shows exact top lines; a direct probe (an overloaded list, then a swap to a light one, the frame after captured) is proposed | never late |
+| R364 | The prescaler of a timer (64, 256, 1024) runs on: the first overflow comes anywhere up to one full period after the start, not a fixed time after it. A new reload value written while the timer runs does not change the count | run 42 (arm7thumb, case 9): ARM7 timers 2 and 3, 320 rows | started again with the timer (R180) |
+| R370 | Timers share one prescaler: ARM7 timers 0 and 1 at F/64, started 18 cycles apart, overflow at the same moment | run 43 (timerphase): 512 rows, both flags 56 times, none 456 times, one alone never | — |
+| R121 | Clock chip (RTC): a date or time field out of range or not a decimal digit becomes its lowest value, but a second of 60 stays; a day past the month's end becomes the 1st of the next month (April 31 reads May 1); the weekday keeps 3 bits. The hour is converted between 12 and 24 hours when read; the PM bit (0x40) also reads in 24-hour mode; a wrong 12-hour time becomes 0 without PM. Port 0x4000138: the high byte reads back as written with some low bits set (0x12 as 0x1E, 0x34 as 0x3C, 0x00 as 0x0F) | rtcprobe, 2026-11-12 | a second of 60 becomes 0; a wrong 12-hour time keeps PM; the high byte reads 0x12, 0x34, 0x00 |
 
 ## 2D engine
 
@@ -75,6 +82,7 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | R178 | CPU loads from a displayed VRAM bank are slower during display (LDR +1.2, LDM8 +2.0 per word); other banks aren't | run 30; DMA3 (dsunits, 2026-12-22): the shown bank, 16 / 32 bits, write 2.69 / 4.08 against 2.13 / 3.21 idle, read 2.64 / 5.57 against 2.10 / 4.13; another bank as idle | flat |
 | R409 | 2D: where only the backdrop shows, the backdrop is also its own second layer: with BLDCNT bit 5 (first target) and bit 13 (second target) set, alpha blending applies to it, color x (EVA + EVB) / 16 | dsunits, 2026-12-22: scene 28 of 48, the only one with both bits: backdrop (31,23,6) with EVA 0, EVB 2 shows as (4,3,1), all 2,065 bare dots; scene 32 (bit 5 alone) unchanged | no second layer, no blending |
 | R410 | OBJ work a line is 1,530 units with DISPCNT bit 23 (H-blank interval free) = 1, 2,124 with 0; a rotated OBJ costs 10 + 2 x its field width (double size included); an OBJ that is not on the line costs 2 | dsunits, 2026-12-22: marker columns with 0-125 normal 64-wide OBJs in front; rotated 32 / 16 wide 74 / 42 units, double-size 64 266; 40 OBJs off the line take 80 units | no limit |
+| R310 | A disabled OAM entry (attribute 0 bits 8-9 = 2) between OBJs costs 2 units of the line's OBJ work; an OBJ with 256 colors costs its width, as one with 16 | run 40 (objwork): the missing columns of two 64-wide markers behind 32 OBJs | no limit |
 | R179 | GX clipping costs about 4–5× melonDS per clipped polygon; quad strips 1.32×, LOAD_4x3 1.11×; other commands match | run 30; dsunits, 2026-12-22, single lists: a clipped triangle 109 (one side), 100 (two corners outside), 132 (corner), 115 (near or far, one vertex), a clipped quad 124: melonDS within 1 for the sides, 10 to 14 too low for near, far and quads; LOAD_4x3 30.0 and quad strips 18.1 a vertex as melonDS | cheaper |
 | R180 | ARM9 timer measurements only: prescaler runs free (not restarted by a start write); TMCNT_L after an F/1 start reads reload + 6 | run 30 | restarted |
 | R181 | ARM7: B 3 cycles, STR/STM to WRAM 3 / 6, code from main RAM as measured (run 30) | run 30 | B 2, STR 2, STM4 5 |
@@ -109,6 +117,7 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | R217 | Triangles exactly on the right/bottom edge (x = w) are stored (GBATEK confirmed); 1/4096 past, nothing | run 16 | same |
 | R218 | RAM_COUNT keeps counting past 2,048 polygons / 6,144 vertices; the overflow flag is set when the polygon RAM is exactly full (2,048 polygons), not by a full vertex RAM alone (1,536 quads = 6,144 vertices: flag 0, every polygon drawn); polygons past 2,048 are not stored; a full RAM is drawn | run 16, lim3d | stops at the limit, flags past it |
 | R219 | Vertex counts can read +2 in a repeat run (counter lags busy) | run 16 | — |
+| R400 | The clipper interpolates each attribute of a new vertex by a division of its own (in + (out - in) x num / den), not by one factor for all | clipfac, 2026-11-27: the texture coordinates match that in 191 of 192 cells, and in at most 172 for any single factor of 8 to 31 bits | the same |
 
 ## 3D renderer
 
@@ -143,15 +152,15 @@ cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was fou
 | R415 | SNDCAPxCNT bit 0 (add): with bit 1 set the capture holds channel A + channel B. Channel B then goes through channel A: with A off, B is missing from the mixer and from a mixer capture; with A on (its sample 0 too; volume 0 not measured) the mixer is unchanged | dsunits, 2026-12-22: constant levels: 10,240 = 8,192 + 2,048; mixer 0 instead of 1,024 | bit ignored |
 | R416 | A one-shot PCM channel with SOUNDxCNT bit 15 (hold) keeps its last sample after the end, in the mixer and in a channel capture; without the bit it gives 0 | dsunits, 2026-12-22: mixer 4,096, channel capture 8,192; without 0 | 0 with and without |
 | R417 | 16 sounding channels slow the rest of main RAM: ARM9 cache misses +4.7 % (channel timer 512) and +22 % (timer 128), main-to-main DMA +3.4 / +15.5 %, main-to-VRAM DMA +4.8 / +21 %; code in the caches unchanged. A captured channel has no breaks under back-to-back DMA3 | dsunits, 2026-12-22: misses 23.0 -> 24.1 -> 28.1 cycles; DMA 18.0 -> 18.6 -> 20.8 and 3.17 -> 3.32 -> 3.83 | no slowdown (the DMA counts are the same with 1 and 16 channels) |
+| R376 | A capture unit sees a channel at the same time directly and through the mixer, within one cycle. Two channels started 366 to 452 cycles apart come out 2 samples (of 254 cycles) apart in a mixer capture | run of 2026-11-02 (soundlabels): 2 x 8,192 samples a unit | — |
 
 ## ARM7
 
 | | On the DS | Measured by | melonDS |
 | --- | --- | --- | --- |
 | R414 | ARM7: a byte of the usual SPI driver loop takes 148 / 147 cycles (ARM / Thumb code in WRAM) at 2 MHz, 274 / 273 at 1 MHz, 85 / 84 at 4 MHz. From a timer's overflow to the handler's first read of it: 27 cycles from running WRAM code, 32 from halt, always the same | dsunits, 2026-12-22: part a7 | 143 / 142, 272 / 271, 80 / 79; interrupt about 50, moving from run to run |
-
-## ARM7: private WRAM
-
-| | On the DS | Measured by | melonDS |
-| --- | --- | --- | --- |
-| R398 | ARM9 address operands written by the instruction right before cost nothing: a load / store with a scaled (LSL #2, LSR #1) or unscaled register offset, or a base, written by the previous ALU instruction (or one before it) runs at the independent form's rate (2.06 cycles a 2-instruction body, 3.06 for 3); only an offset loaded by the previous LDR adds the load-use cycle (R92) | scaledoff v1 | 2.60 flat (no interlock either) |
+| R294 | ARM7 code in private WRAM: a one-cycle instruction 1.06 cycles, a taken branch 3.06, wherever it starts (the loop's own 0.06 included) | run 39 (arm7fetch) | 1.05, 2.05 |
+| R295 | ARM7 code in main RAM: a one-cycle instruction 2.23 cycles, 2.34 when the loop starts at byte 12 of a 16-byte block. A taken branch to the next word 14.1 (14.2 at byte 12), 16 bytes on 13.2 (16.8), 32 bytes on 13.2 (20.3). A round of 2 or 3 branches that jump to each other, with two ALU instructions: 30, 43 | run 39 (arm7fetch) | 2.20; 11.2 for every branch; 26, 37 |
+| R363 | ARM7 Thumb code in private WRAM: ADD 1.08 cycles; a taken branch, LDR and STR (SP, PC and register offset), LDRH, STRH and STMIA of one register 3.08 each (the loop's own 0.08 included) | run 42 (arm7thumb) | ADD 1.06; loads 3.06; branch and stores 2.06 |
+| R377 | ARM7 MUL by the bytes of Rs that count (1 / 2 / 3 / 4): 2.06 / 3.06 / 4.06 / 5.06 cycles from private WRAM, 9.23 / 9.23 / 9.23 / 10.23 from main RAM | a7mulphase, 2026-11-02 | the same; 10.2 / 11.2 / 12.2 / 13.2 |
+| R384 | A short and a long ARM7 MUL in turn cost the mean of the two: 3.56 cycles from private WRAM, 9.73 from main RAM | a7mulmix, 2026-11-02 | 3.55; 11.7 |

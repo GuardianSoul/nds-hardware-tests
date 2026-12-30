@@ -37,26 +37,39 @@ A difference is not always a fault: addresses, dates and random cache replacemen
 | `cacheorg` | Size, ways and replacement of the ARM9 caches |
 | `hdirty` | Whether the data cache writes back half a line or a whole one |
 | `wbuf` | The ARM9 write buffer: depth and drain time |
+| `arm9ldm` | ARM9 load-multiple from main RAM, by register count and address |
+| `iophase` | Cycles between two ARM9 I/O accesses |
+| `mathprobe` | Square root and division edge cases, by Jello |
 | `scaledoff` | ARM9 address operands written by the instruction before (no result files here) |
 | `arm7time` | ARM7 cycles per operation, and both CPUs in main RAM |
+| `arm7fetch` | ARM7 code in main RAM: straight on and branches, by alignment |
+| `arm7thumb` | ARM7 Thumb instructions, and the timers' prescaler |
+| `a7mulphase`, `a7mulmix` | ARM7 multiply, by the size of the number |
 | `wramarb` | ARM7 work RAM while the sound channels read from it |
 | `busload` | How much CPU, DMA, 3D and display slow each other down |
 | `dmacpu`, `dmaslip` | What the ARM9 can do while a DMA runs |
 | `vramcnt` | When a new VRAM mapping takes effect |
 | `tmcnt` | What the timer control registers read back |
+| `timerphase` | Whether two timers tick together |
+| `rtcprobe` | The clock chip: wrong dates, 12-hour mode, by Jello. Sets the clock for a moment and puts it back |
 | `openq` | Timer cascades, and code permission changes |
 | `perftime` | SPI, WiFi register and sound timing seen from the ARM7 |
 | `lat2d` | When 2D register writes take effect within a line |
 | `load2d` | How much 2D work fits in a line |
+| `objwork` | What a sprite costs, and how many fit in a line |
+| `swapline` | When a swap of the two screens takes effect (a test for the eye, A goes on) |
 | `gxtime`, `gxtest`, `gxlatency` | Cycles per geometry command |
 | `gxread` | Reading a geometry result while the engine is busy |
 | `gxwords` | DMA to the geometry FIFO, per word |
 | `gxcount` | Polygon and vertex counts |
+| `clipfac` | How the clipper computes a new vertex |
 | `cap3d` | 29 3D scenes, captured exactly |
 | `rules3d` | 3D drawing rules, one picture per question |
 | `rand3d` | Random 3D scenes |
 | `load3d`, `late3d`, `rdtimeline`, `stress3d` | How much 3D fits in a line, and what a late line shows |
+| `lim3d` | A full polygon RAM, and a heavy band low on the screen |
 | `sndcap`, `sndq`, `capsrc` | Sound mixer and capture |
+| `soundlabels` | Capture of a channel against capture of the mixer |
 | `dsunits` | Many small questions: divider, DMA start, capture, sprites, sound, interrupts |
 
 Pictures (`.bin`, 98,304 bytes) are 256 x 192 pixels, 16 bits each, little endian: RGB555 and bit 15. Sound captures are
@@ -70,6 +83,10 @@ Needs [devkitARM](https://devkitpro.org) with libnds 2 and libfat:
 make -C src            # every test, into roms/
 make -C src cputime    # one test
 ```
+
+## Thanks
+
+Jello wrote the probes in `mathprobe` and `rtcprobe`.
 
 ## License
 

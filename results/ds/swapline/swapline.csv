@@ -1,0 +1,6 @@
+step,frames,on_vcount_min,on_vcount_max,off_vcount_min,off_vcount_max,timeouts
+hold1,701,999,-1,999,-1,0
+hold0,701,999,-1,999,-1,0
+line96,700,96,96,192,192,0
+line0,700,0,0,192,192,0
+toggle,701,999,-1,192,192,0

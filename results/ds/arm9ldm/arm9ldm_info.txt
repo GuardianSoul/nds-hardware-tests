@@ -1,0 +1,32 @@
+arm9ldm-v1
+clock=33513982 tick=system-cycle reps=5 warm=full-length n1=256 n2=1024 blocks-per-loop=16
+fixed-base=main+512; offsets are relative to each case base; gap4=4NOP; dep4=4 ADD r2,r2,0
+base=0202c5a0 copied-kernel=01ff8020 anchor=01ffb1d4 timer=01ffb768 region=1 EXMEMCNT=e880 WRAMCNT=03 VRAMCNT_B=00 POWCNT1=820f
+initial ctrl=0005507d dc=00000042 ic=00000042 wb=00000002 dp=06330033 ip=66600060 dtcm=02ff000a itcm=00000020
+initial region0=04000033
+initial region1=0200002b
+initial region2=00000000
+initial region3=00000000
+initial region4=02ff001f
+initial region5=01ff801d
+initial region6=ffff001d
+initial region7=00000017
+uncached ctrl=0005507d dc=00000040 ic=00000042 wb=00000000 dp=06330033 ip=66600060 dtcm=02ff000a itcm=00000020
+uncached region0=04000033
+uncached region1=0200002b
+uncached region2=00000000
+uncached region3=00000000
+uncached region4=02ff001f
+uncached region5=01ff801d
+uncached region6=ffff001d
+uncached region7=00000017
+restored ctrl=0005507d dc=00000042 ic=00000042 wb=00000002 dp=06330033 ip=66600060 dtcm=02ff000a itcm=00000020
+restored region0=04000033
+restored region1=0200002b
+restored region2=00000000
+restored region3=00000000
+restored region4=02ff001f
+restored region5=01ff801d
+restored region6=ffff001d
+restored region7=00000017
+cases=53 checks=106 failures=0 pass=1

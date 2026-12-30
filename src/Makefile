@@ -17,8 +17,10 @@ LIBS := -lfat -lnds9 -lcalico_ds9 -lm
 ICON := $(CALICO)/share/nds-icon.bmp
 
 # programs with the stock ARM7 side, and programs with an ARM7 side of their own
-STD := gxtime gxlatency gxtest gxread rdtimeline scaledoff cap3d rules3d memtime sndcap rand3d gxcount dmacpu cputime lat2d load3d load2d vramcnt sndq late3d tmcnt wbuf cacheorg openq dmaslip busload stress3d gxwords hdirty capsrc
-OWN := arm7time perftime dsunits wramarb
+STD := gxtime gxlatency gxtest gxread rdtimeline scaledoff cap3d rules3d memtime sndcap rand3d gxcount dmacpu cputime lat2d load3d load2d vramcnt sndq late3d tmcnt wbuf cacheorg openq dmaslip busload stress3d gxwords hdirty capsrc clipfac lim3d objwork swapline arm9ldm iophase mathprobe
+# (WRAM7: their ARM7 side lies in private WRAM only)
+WRAM7 := arm7fetch arm7thumb a7mulphase a7mulmix timerphase soundlabels
+OWN := arm7time perftime dsunits wramarb rtcprobe $(WRAM7)
 
 gxtime_SRC := gxtime/main.c gxtime/run.itcm.c
 gxtime_TITLE := hwref GX timing
@@ -80,16 +82,46 @@ hdirty_SRC := hdirty/main.c
 hdirty_TITLE := hwref dcache
 capsrc_SRC := capsrc/main.c
 capsrc_TITLE := hwref capture source
+clipfac_SRC := clipfac/main.c
+clipfac_TITLE := hwref clipping
+lim3d_SRC := lim3d/main.c common/gxplay.c
+lim3d_TITLE := hwref 3D limits
+objwork_SRC := objwork/main.c
+objwork_TITLE := hwref sprite work
+swapline_SRC := swapline/main.c
+swapline_TITLE := hwref screen swap
+arm9ldm_SRC := arm9ldm/main.c memtime/run.itcm.c memtime/sled.c
+arm9ldm_TITLE := hwref ARM9 load multiple
+arm9ldm_EXTRA := $(OUT)/9/arm9ldm/kernels.o
+iophase_SRC := iophase/main.c
+iophase_TITLE := hwref ARM9 I/O accesses
+mathprobe_SRC := mathprobe/main.c
+mathprobe_TITLE := hwref square root
 cap3d_EXTRA := $(OUT)/font.o
 rules3d_EXTRA := $(OUT)/font.o
 arm7time_SRC := arm7time/main.c
 perftime_SRC := perftime/main.c
 wramarb_SRC := wramarb/main.c
 dsunits_SRC := $(patsubst %,dsunits/%.c,main bus disp gx snd latch objw a7 cmo new new2 a7load swp gxbusy run.itcm cmo.itcm a7load.itcm) common/gxplay.c
+rtcprobe_SRC := rtcprobe/main.c
+$(foreach p,$(WRAM7),$(eval $(p)_SRC := $(p)/main.c common/quiet.itcm.c))
+arm7fetch_OBJ7 := arm7 kernels kernels-asm
+arm7thumb_OBJ7 := arm7 kernels timer
+a7mulphase_OBJ7 := arm7 kernel
+a7mulmix_OBJ7 := arm7 kernel
+timerphase_OBJ7 := arm7 timer
+soundlabels_OBJ7 := arm7 measure
 arm7time_TITLE := hwref ARM7 timing
 perftime_TITLE := hwref peripheral timing
 dsunits_TITLE := hwref unit questions
 wramarb_TITLE := hwref WRAM arbitration
+rtcprobe_TITLE := hwref clock chip
+arm7fetch_TITLE := hwref ARM7 code fetch
+arm7thumb_TITLE := hwref ARM7 Thumb and timers
+a7mulphase_TITLE := hwref ARM7 multiply
+a7mulmix_TITLE := hwref ARM7 mixed multiplies
+timerphase_TITLE := hwref ARM7 timer phase
+soundlabels_TITLE := hwref capture of a channel
 
 .PHONY: all $(STD) $(OWN)
 .SECONDARY:
@@ -105,6 +137,13 @@ $(OUT)/9/%.o: %.c
 $(OUT)/7/%.o: %.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS7) -MMD -c $< -o $@
+$(OUT)/9/%.o: %.S
+	@mkdir -p $(@D)
+	$(CC) $(ARCH) -c $< -o $@
+$(OUT)/7/%.o: %.S
+	@mkdir -p $(@D)
+	$(CC) -mcpu=arm7tdmi -c $< -o $@
+$(OUT)/7/soundlabels/%.o: CFLAGS7 += -marm
 $(OUT)/font.c: font/mkfont.py
 	@mkdir -p $(@D)
 	python3 $< $@
@@ -121,6 +160,15 @@ $(OUT)/wramarb-ds7.ld: $(CALICO)/lib/ds7.ld wramarb/linker.py
 	python3 wramarb/linker.py $< $@
 $(OUT)/wramarb7.elf: $(OUT)/7/wramarb/arm7.o $(OUT)/wramarb-ds7.ld
 	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib -Wl,-T,$(OUT)/wramarb-ds7.ld $< -lcalico_ds7 -o $@
+$(OUT)/wram7-ds7.ld: $(CALICO)/lib/ds7.ld wramarb/linker.py
+	@mkdir -p $(@D)
+	python3 wramarb/linker.py $< $@
+	echo '__sl_code_end = ADDR(.wram) + SIZEOF(.wram);' >> $@
+define elf7w
+$(OUT)/$(1)7.elf: $$(patsubst %,$(OUT)/7/$(1)/%.o,$$($(1)_OBJ7)) $(OUT)/wram7-ds7.ld
+	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib -Wl,-T,$(OUT)/wram7-ds7.ld $$(filter %.o,$$^) -lcalico_ds7 -o $$@
+endef
+$(foreach p,$(WRAM7),$(eval $(call elf7w,$(p))))
 $(OUT)/%7.elf: $(OUT)/7/%/arm7.o
 	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib $< -lcalico_ds7 -o $@
 

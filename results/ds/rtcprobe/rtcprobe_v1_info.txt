@@ -1,0 +1,8 @@
+rtcprobe 1
+magic 31505452 done 1 mode 1 outcome 1 rows 13
+(outcome 1 done, 2 CS high, 3 status2 nonzero: clock tests skipped, 4 invalid date, 5 no second edge, 6 restore differs)
+io 0f6b status1 0e->0e status2 00->00
+elapsed 940 ticks, +1 s, edge bracket 90, restore 63 ticks
+old 26 11 12 04 52 31 08
+set 26 11 12 04 52 31 09
+got 26 11 12 04 52 31 09
