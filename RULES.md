@@ -1,6 +1,6 @@
 # What the tests show
 
-Behavior and timing measured on one Nintendo DS (a DS Lite). "Cycles" are system cycles (33.51 MHz) unless a rule says ARM9
+Behavior and timing measured on a real Nintendo DS and DS Lite. "Cycles" are system cycles (33.51 MHz) unless a rule says ARM9
 cycles (67.03 MHz). The melonDS column is what melonDS did when the rule was found; newer versions can differ. Names like
 `DS_STRIPCLIP` are labels for a rule. "Run N" is the number of a hardware run; the files it left are in `results/ds`.
 

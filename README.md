@@ -1,7 +1,7 @@
 # Nintendo DS hardware tests
 
 Small homebrew programs that measure how a real Nintendo DS behaves and how long things take, together with the results
-from a real DS Lite. They are made for people who write a DS core or an emulator and want to compare it with the hardware.
+from a real DS and DS Lite. They are made for people who write a DS core or an emulator and want to compare it with the hardware.
 
 - `roms/`: the tests, ready to run
 - `results/ds/`: what the DS gave, one folder per test
