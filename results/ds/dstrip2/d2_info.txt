@@ -1,0 +1,7 @@
+part dir: 8714 ms
+part cnt: 4735 ms
+part route: 7360 ms
+part pics: 25512 ms
+dstrip2 1, run 1
+build 80b3f15607cf
+in one go, 0 of 62 steps skipped
