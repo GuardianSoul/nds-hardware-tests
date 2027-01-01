@@ -75,6 +75,15 @@ A difference is not always a fault: addresses, dates and random cache replacemen
 | `dstrip2` | One run of 46 s: DMA addresses that count down, CNT written as an HBlank DMA starts, two DMA channels at one VBlank, and nine pictures for 3D rules: shadow masks, facing, equal depth, edges below alpha 31. Results in `/hwref/dstrip2/` |
 | `dstrip3` | One run of 42 s: all sprites replaced by a DMA over the end of a line, CNT = 0 as an HBlank DMA starts, the cost of matrix reads, and what both CPUs and the sound channels read where nothing is. Results in `/hwref/dstrip3/` |
 
+These three write no files: they show the result on the screen. They have not run on a real DS yet, so there are no DS results
+for them. The last column is what should show, and what an emulator shows.
+
+| Test | What it checks | Expected |
+| --- | --- | --- |
+| `cleardef` | Whether 3D shows when a program never sets the depth of the background (`CLEAR_DEPTH`). Umihara Kawase Shun Second Edition relies on this | At once: a red and a blue triangle on green, without text. Only green: every polygon counts as behind the background. On a flashcart its menu may have set the register before, so a right picture proves less there |
+| `ipcrace` | Whether an interrupt of the IPC FIFO ever gets lost while both CPUs send without a pause, also over a sleep. Close and open the lid while it runs | After 45 s `ALL GOOD SO FAR. GOES ON` in green; `LOST`, `WRONG` and `LOCK BAD` stay 0, and `WAKES` counts each time the lid was closed. Red text, or seconds that stand still: a fault |
+| `wake3d` | Whether 3D, display lists by DMA, textures, memory, SPI and sound go on as they should after a sleep. After the green text, close and open the lid ten times or more, some seconds apart | After 45 s `ALL GOOD SO FAR. GOES ON` in green; the eight rows from `IRQ LOST` to `SOUND STOPPED` stay 0, and `LISTS SENT` is the same as `THEIR INTERRUPTS`. Red text, or seconds that stand still: a fault |
+
 Pictures (`.bin`, 98,304 bytes) are 256 x 192 pixels, 16 bits each, little endian: RGB555 and bit 15. Sound captures are
 signed 16-bit samples, little endian.
 

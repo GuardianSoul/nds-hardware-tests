@@ -123,10 +123,13 @@ a7mulmix_TITLE := hwref ARM7 mixed multiplies
 timerphase_TITLE := hwref ARM7 timer phase
 soundlabels_TITLE := hwref capture of a channel
 
-.PHONY: all $(STD) $(OWN) dstrip dstrip2 dstrip3
+# (src/bare: no libnds, no files; the result is on the screen)
+BARE := cleardef ipcrace wake3d
+
+.PHONY: all $(STD) $(OWN) $(BARE) dstrip dstrip2 dstrip3
 .SECONDARY:
-all: $(STD) $(OWN) dstrip dstrip2 dstrip3
-$(STD) $(OWN) dstrip dstrip2 dstrip3: %: $(ROMS)/%.nds
+all: $(STD) $(OWN) $(BARE) dstrip dstrip2 dstrip3
+$(STD) $(OWN) $(BARE) dstrip dstrip2 dstrip3: %: $(ROMS)/%.nds
 
 $(OUT)/9/%.itcm.o: %.itcm.c
 	@mkdir -p $(@D)
@@ -250,5 +253,46 @@ $(OUT)/dstrip3.elf: $(patsubst %,$(OUT)/d3/%.o,$(patsubst %,dstrip3/%,main oam c
 $(ROMS)/dstrip3.nds: $(OUT)/dstrip3.elf $(OUT)/dstrip37.elf
 	@mkdir -p $(@D)
 	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/dstrip37.elf -b $(ICON) "hwref OAM, DMA, empty space;hardware reference;results in /hwref/dstrip3/" >/dev/null
+
+# src/bare: both CPUs from a start file of their own, the ARM7 program in shared WRAM
+BCF := -O2 -marm -ffreestanding -fno-builtin -fno-pic -mfloat-abi=soft -Wall -Wno-unused-parameter
+BCF9 := $(BCF) -mcpu=arm946e-s -DA7BASE=0x037F8000
+BCF7 := $(BCF) -mcpu=arm7tdmi -DA7BASE=0x037F8000
+BH := $(wildcard bare/common/*.h bare/*/*.h)
+cleardef_CODE := TSCD
+cleardef_NAME := Clear depth
+ipcrace_CODE := TIPR
+ipcrace_NAME := IPC FIFO interrupts
+wake3d_CODE := TWKD
+wake3d_NAME := 3D after a sleep
+$(OUT)/bare/font.c: bare/mkfont.py
+	@mkdir -p $(@D)
+	python3 $< $@
+$(OUT)/bare/crt9.o: bare/common/crt0.s
+	@mkdir -p $(@D)
+	$(CC) -mcpu=arm946e-s -Wa,-defsym,ARM9=1 -c $< -o $@
+$(OUT)/bare/crt7.o: bare/common/crt0.s
+	@mkdir -p $(@D)
+	$(CC) -mcpu=arm7tdmi -c $< -o $@
+$(OUT)/bare/%9.o: bare/%/arm9.c $(BH)
+	@mkdir -p $(@D)
+	$(CC) $(BCF9) -c $< -o $@
+$(OUT)/bare/%7.o: bare/%/arm7.c $(BH)
+	@mkdir -p $(@D)
+	$(CC) $(BCF7) -c $< -o $@
+$(OUT)/bare/con.o $(OUT)/bare/results.o: $(OUT)/bare/%.o: bare/common/%.c $(BH)
+	@mkdir -p $(@D)
+	$(CC) $(BCF9) -c $< -o $@
+$(OUT)/bare/font.o: $(OUT)/bare/font.c
+	$(CC) $(BCF9) -c $< -o $@
+$(OUT)/bare/%9.elf: $(OUT)/bare/crt9.o $(OUT)/bare/%9.o $(OUT)/bare/con.o $(OUT)/bare/results.o $(OUT)/bare/font.o bare/common/ds.ld
+	$(CC) -mcpu=arm946e-s -nostdlib -T bare/common/ds.ld -Wl,--defsym=__base=0x02000000 $(filter %.o,$^) -lgcc -o $@
+$(OUT)/bare/%7.elf: $(OUT)/bare/crt7.o $(OUT)/bare/%7.o bare/common/ds.ld
+	$(CC) -mcpu=arm7tdmi -nostdlib -T bare/common/ds.ld -Wl,--defsym=__base=0x037F8000 $(filter %.o,$^) -lgcc -o $@
+$(OUT)/bare/%.bin: $(OUT)/bare/%.elf
+	$(DEVKITARM)/bin/arm-none-eabi-objcopy -O binary $< $@
+$(patsubst %,$(ROMS)/%.nds,$(BARE)): $(ROMS)/%.nds: $(OUT)/bare/%9.bin $(OUT)/bare/%7.bin bare/mknds.py
+	@mkdir -p $(@D)
+	python3 bare/mknds.py $@ --title $* --name "$($*_NAME)" --code $($*_CODE) --arm9 $< --arm7 $(word 2,$^) --arm7-ram 0x037F8000 >/dev/null
 
 -include $(shell find $(OUT) -name "*.d" 2>/dev/null)
