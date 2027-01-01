@@ -123,10 +123,10 @@ a7mulmix_TITLE := hwref ARM7 mixed multiplies
 timerphase_TITLE := hwref ARM7 timer phase
 soundlabels_TITLE := hwref capture of a channel
 
-.PHONY: all $(STD) $(OWN) dstrip dstrip2
+.PHONY: all $(STD) $(OWN) dstrip dstrip2 dstrip3
 .SECONDARY:
-all: $(STD) $(OWN) dstrip dstrip2
-$(STD) $(OWN) dstrip dstrip2: %: $(ROMS)/%.nds
+all: $(STD) $(OWN) dstrip dstrip2 dstrip3
+$(STD) $(OWN) dstrip dstrip2 dstrip3: %: $(ROMS)/%.nds
 
 $(OUT)/9/%.itcm.o: %.itcm.c
 	@mkdir -p $(@D)
@@ -234,5 +234,21 @@ $(OUT)/dstrip2.elf: $(patsubst %,$(OUT)/d2/%.o,$(patsubst %,dstrip2/%,main dma p
 $(ROMS)/dstrip2.nds: $(OUT)/dstrip2.elf $(OUT)/dstrip27.elf
 	@mkdir -p $(@D)
 	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/dstrip27.elf -b $(ICON) "hwref DMA and 3D rules;hardware reference;results in /hwref/dstrip2/" >/dev/null
+
+# dstrip3: results in /hwref/dstrip3, its ARM7 program in private WRAM. The id: as for dstrip.
+D3_DEFS := '-DHWREF_DIR="fat:/hwref/dstrip3"' '-DBUILD_ID="e7e539fd93ef"'
+$(OUT)/d3/%.itcm.o: %.itcm.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $(D3_DEFS) -marm -mlong-calls -MMD -c $< -o $@
+$(OUT)/d3/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $(D3_DEFS) -MMD -c $< -o $@
+$(OUT)/dstrip37.elf: $(OUT)/7/dstrip3/arm7.o $(OUT)/wramarb-ds7.ld
+	$(CC) -specs=$(CALICO)/share/ds7.specs -mcpu=arm7tdmi -L$(CALICO)/lib -Wl,-T,$(OUT)/wramarb-ds7.ld $< -lcalico_ds7 -o $@
+$(OUT)/dstrip3.elf: $(patsubst %,$(OUT)/d3/%.o,$(patsubst %,dstrip3/%,main oam cnt mrd void run.itcm mrd.itcm) common/hwref common/gxplay)
+	$(CC) $(LDFLAGS) $^ $(LIBS) -o $@
+$(ROMS)/dstrip3.nds: $(OUT)/dstrip3.elf $(OUT)/dstrip37.elf
+	@mkdir -p $(@D)
+	$(NDSTOOL) -c $@ -9 $< -7 $(OUT)/dstrip37.elf -b $(ICON) "hwref OAM, DMA, empty space;hardware reference;results in /hwref/dstrip3/" >/dev/null
 
 -include $(shell find $(OUT) -name "*.d" 2>/dev/null)

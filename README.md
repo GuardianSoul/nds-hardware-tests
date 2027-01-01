@@ -73,6 +73,7 @@ A difference is not always a fault: addresses, dates and random cache replacemen
 | `dsunits` | Many small questions: divider, DMA start, capture, sprites, sound, interrupts |
 | `dstrip` | One run of 73 s: both CPUs in main RAM at once, DMAs at one VBlank, BOX_TEST and geometry commands to the cycle, depth down an edge, empty IPC FIFO, short sound loops, cache operations, VCOUNT match, uncached code, sleep. Both screens go dark for a moment near the end. Results in `/hwref/dstrip/` |
 | `dstrip2` | One run of 46 s: DMA addresses that count down, CNT written as an HBlank DMA starts, two DMA channels at one VBlank, and nine pictures for 3D rules: shadow masks, facing, equal depth, edges below alpha 31. Results in `/hwref/dstrip2/` |
+| `dstrip3` | One run of 42 s: all sprites replaced by a DMA over the end of a line, CNT = 0 as an HBlank DMA starts, the cost of matrix reads, and what both CPUs and the sound channels read where nothing is. Results in `/hwref/dstrip3/` |
 
 Pictures (`.bin`, 98,304 bytes) are 256 x 192 pixels, 16 bits each, little endian: RGB555 and bit 15. Sound captures are
 signed 16-bit samples, little endian.
